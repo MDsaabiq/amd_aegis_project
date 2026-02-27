@@ -13,6 +13,10 @@ class AegisDashboard(ctk.CTk):
         self.title("AMD Aegis - AI Privacy & Upscaling")
         self.geometry("1200x700")
         
+        # Set appearance
+        ctk.set_appearance_mode("dark")
+        ctk.set_default_color_theme("blue")
+        
         # Status tracking
         self.engine_running = False
         self.privacy_mode = False
@@ -34,7 +38,7 @@ class AegisDashboard(ctk.CTk):
         
         self.brand_label = ctk.CTkLabel(
             self.header_frame, 
-            text="🛡️ AMD AEGIS – Intelligent Privacy Layer",
+            text="AMD AEGIS - Intelligent Privacy Layer",
             font=ctk.CTkFont(size=20, weight="bold"),
             text_color="#00BFFF"
         )
@@ -44,12 +48,12 @@ class AegisDashboard(ctk.CTk):
             self.header_frame,
             text="Version: 1.0.0 | Secure Mode",
             font=ctk.CTkFont(size=10),
-            text_color="#666666"
+            text_color="#888888"
         )
         self.version_label.grid(row=0, column=1, padx=20, pady=8, sticky="e")
         
         # ===== LEFT SIDEBAR =====
-        self.sidebar_frame = ctk.CTkFrame(self, width=200, corner_radius=0, fg_color="#16213e")
+        self.sidebar_frame = ctk.CTkFrame(self, width=200, corner_radius=0, fg_color="#1e1e1e")
         self.sidebar_frame.grid(row=1, column=0, sticky="nsew")
         self.sidebar_frame.grid_rowconfigure(20, weight=1)
         
@@ -66,7 +70,7 @@ class AegisDashboard(ctk.CTk):
         self.recording_frame.grid(row=1, column=0, padx=20, pady=2)
         self.recording_label = ctk.CTkLabel(
             self.recording_frame,
-            text="🔴 LIVE",
+            text="LIVE",
             font=ctk.CTkFont(size=14, weight="bold"),
             text_color="#FF4444"
         )
@@ -76,7 +80,7 @@ class AegisDashboard(ctk.CTk):
         # Control Buttons
         self.start_button = ctk.CTkButton(
             self.sidebar_frame, 
-            text="▶ Start Engine",
+            text="Start Engine",
             font=ctk.CTkFont(size=13, weight="bold"),
             fg_color="#28a745",
             hover_color="#218838",
@@ -122,7 +126,7 @@ class AegisDashboard(ctk.CTk):
         # Hardware Status Section
         self.status_section = ctk.CTkLabel(
             self.sidebar_frame,
-            text="─ Hardware Status ─",
+            text="Hardware Status",
             font=ctk.CTkFont(size=11, weight="bold"),
             text_color="#888888"
         )
@@ -191,7 +195,7 @@ class AegisDashboard(ctk.CTk):
         
         self.face_count_label = ctk.CTkLabel(
             self.face_count_frame,
-            text="👤 Faces: 0",
+            text="Faces: 0",
             font=ctk.CTkFont(size=11),
             text_color="#00FF00"
         )
@@ -200,7 +204,7 @@ class AegisDashboard(ctk.CTk):
         # AI Processing Label (shown when privacy is on)
         self.ai_processing_label = ctk.CTkLabel(
             self.sidebar_frame,
-            text="⚙️ AI Processing...",
+            text="AI Processing...",
             font=ctk.CTkFont(size=10, weight="bold"),
             text_color="#00FF00"
         )
@@ -208,7 +212,7 @@ class AegisDashboard(ctk.CTk):
         # NPU/GPU Usage Bars (smaller)
         self.usage_section = ctk.CTkLabel(
             self.sidebar_frame,
-            text="─ Usage ─",
+            text="Usage",
             font=ctk.CTkFont(size=10, weight="bold"),
             text_color="#666666"
         )
@@ -256,7 +260,7 @@ class AegisDashboard(ctk.CTk):
         # Screen Protection Active overlay (hidden initially)
         self.protection_label = ctk.CTkLabel(
             self.video_frame,
-            text="🛡️ Screen Protection Active\nAll Sensitive Data Secured",
+            text="Screen Protection Active\nAll Sensitive Data Secured",
             font=ctk.CTkFont(size=16, weight="bold"),
             text_color="#00FF00",
             fg_color="black",
@@ -264,18 +268,18 @@ class AegisDashboard(ctk.CTk):
         )
         
         # ===== LOG CONSOLE (right side) =====
-        self.log_frame = ctk.CTkFrame(self.main_frame, fg_color="#16213e")
+        self.log_frame = ctk.CTkFrame(self.main_frame, fg_color="#1a1a1a")
         self.log_frame.grid(row=0, column=1, padx=(5, 5), pady=10, sticky="nsew")
         
         self.log_label = ctk.CTkLabel(
             self.log_frame,
-            text="📋 System Logs",
+            text="System Logs",
             font=ctk.CTkFont(size=11, weight="bold"),
-            text_color="#00BFFF"
+            text_color="#00FF00"
         )
         self.log_label.pack(anchor="w", padx=10, pady=(10, 5))
         
-        self.log_textbox = ctk.CTkTextbox(self.log_frame, font=("Consolas", 10), fg_color="#0a0a0a", text_color="#00ff00")
+        self.log_textbox = ctk.CTkTextbox(self.log_frame, font=("Consolas", 10), fg_color="#0d0d0d", text_color="#00ff00")
         self.log_textbox.pack(expand=True, fill="both", padx=10, pady=(0, 10))
         self.log_textbox.insert("1.0", "[SYSTEM] AMD Aegis v1.0.0 initialized\n")
         
@@ -287,7 +291,7 @@ class AegisDashboard(ctk.CTk):
         if self.engine_running:
             self.camera_stream.start()
             status = "Started"
-            self.start_button.configure(text="⏹ Stop Engine", fg_color="#dc3545", hover_color="#c82333")
+            self.start_button.configure(text="Stop Engine", fg_color="#dc3545", hover_color="#c82333")
             self.recording_label.grid()  # Show LIVE indicator
             self.add_log("[INFO] Engine Started")
             self.add_log("[INFO] Camera Stream Initialized")
@@ -298,7 +302,7 @@ class AegisDashboard(ctk.CTk):
             self.camera_stream.stop()
             self.video_label.configure(image="")
             status = "Stopped"
-            self.start_button.configure(text="▶ Start Engine", fg_color="#28a745", hover_color="#218838")
+            self.start_button.configure(text="Start Engine", fg_color="#28a745", hover_color="#218838")
             self.recording_label.grid_remove()  # Hide LIVE indicator
             self.add_log("[INFO] Engine Stopped")
         
@@ -327,11 +331,12 @@ class AegisDashboard(ctk.CTk):
             self.add_log("[INFO] NPU Face Detection Disabled")
             self.protection_label.pack_forget()
         
-        print("Privacy Mode Activated" if self.privacy_mode else "Privacy Mode Deactivated")
+        print(f"Privacy Mode: {self.privacy_mode}, Redaction: {self.camera_stream.redaction_mode}")
 
     def change_redaction_mode(self, selection):
         mode_map = {"Blur": "blur", "Pixelate": "pixelate", "Blackout": "blackout"}
         self.camera_stream.redaction_mode = mode_map[selection]
+        print(f"Redaction mode changed to: {selection} ({self.camera_stream.redaction_mode})")
         self.add_log(f"[INFO] Redaction: {selection}")
 
     def toggle_upscaler(self):
@@ -348,7 +353,7 @@ class AegisDashboard(ctk.CTk):
             self.gpu_label.configure(text="GPU: Standby")
             self.add_log("[INFO] HD Upscaler Disabled")
         
-        print("HD Upscaler Enabled" if self.upscaler_mode else "HD Upscaler Disabled")
+        print(f"Upscaler Mode: {self.upscaler_mode}")
 
     def add_log(self, message):
         timestamp = datetime.now().strftime("%H:%M:%S")
@@ -368,7 +373,7 @@ class AegisDashboard(ctk.CTk):
                 
                 # Update face count
                 face_count = self.camera_stream.face_count
-                self.face_count_label.configure(text=f"👤 Faces: {face_count}")
+                self.face_count_label.configure(text=f"Faces: {face_count}")
                 
                 # Simulate hardware usage updates
                 if self.privacy_mode:

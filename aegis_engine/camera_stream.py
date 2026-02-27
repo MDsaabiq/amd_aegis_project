@@ -60,6 +60,9 @@ class CameraStream:
             
             self.face_count = len(faces)
             
+            if len(faces) > 0:
+                print(f"Privacy mode: {self.privacy_mode}, Redaction: {self.redaction_mode}, Faces: {len(faces)}")
+            
             for (x, y, w, h) in faces:
                 # Extract face region with padding
                 pad = 10
