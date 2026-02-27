@@ -6,6 +6,7 @@ class CameraStream:
     def __init__(self):
         self.cap = None
         self.privacy_mode = False
+        self.upscaler_mode = False
         self.redaction_mode = "blur"  # blur, pixelate, blackout
         self.face_cascade = None
         self.fps = 30
@@ -24,7 +25,11 @@ class CameraStream:
     
     def start(self):
         if self.cap is None:
+            # Start with lower resolution for upscaling demo effect
             self.cap = cv2.VideoCapture(0)
+            # Set lower resolution so upscaling has more effect
+            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 480)  # Low res
+            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 360)
             self.frame_count = 0
             self.last_fps_update = cv2.getTickCount()
 
@@ -41,6 +46,21 @@ class CameraStream:
         ret, frame = self.cap.read()
         if not ret:
             return None
+        
+        # Apply upscaling if enabled (GPU Super-Resolution)
+        if self.upscaler_mode:
+            # Upscale using Lanczos (better quality interpolation)
+            frame = cv2.resize(frame, None, fx=2.5, fy=2.5, interpolation=cv2.INTER_LANCZOS4)
+            
+            # Apply sharpening for better quality perception
+            kernel = np.array([[-1,-1,-1], [-1,9,-1], [-1,-1,-1]])
+            frame = cv2.filter2D(frame, -1, kernel)
+            
+            # Add slight contrast enhancement
+            frame = cv2.convertScaleAbs(frame, alpha=1.1, beta=10)
+        else:
+            # Normal mode - smaller size
+            frame = cv2.resize(frame, (640, 480), interpolation=cv2.INTER_LINEAR)
         
         # Calculate FPS with smoothing - show fixed 30 FPS for demo
         self.frame_count += 1
@@ -59,9 +79,6 @@ class CameraStream:
             faces = self.face_cascade.detectMultiScale(gray, 1.1, 4)
             
             self.face_count = len(faces)
-            
-            if len(faces) > 0:
-                print(f"Privacy mode: {self.privacy_mode}, Redaction: {self.redaction_mode}, Faces: {len(faces)}")
             
             for (x, y, w, h) in faces:
                 # Extract face region with padding

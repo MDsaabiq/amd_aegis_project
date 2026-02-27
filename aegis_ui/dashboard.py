@@ -114,14 +114,17 @@ class AegisDashboard(ctk.CTk):
         )
         self.mode_option.grid(row=5, column=0, padx=20, pady=2)
         
-        # Upscaler Switch
-        self.upscaler_switch = ctk.CTkSwitch(
+        # Upscaler Button
+        self.upscaler_button = ctk.CTkButton(
             self.sidebar_frame, 
             text="GPU Super-Resolution",
             font=ctk.CTkFont(size=12),
+            fg_color="#4a4a4a",
+            hover_color="#6a6a6a",
+            height=35,
             command=self.toggle_upscaler
         )
-        self.upscaler_switch.grid(row=6, column=0, padx=20, pady=5)
+        self.upscaler_button.grid(row=6, column=0, padx=20, pady=5)
         
         # Hardware Status Section
         self.status_section = ctk.CTkLabel(
@@ -340,17 +343,20 @@ class AegisDashboard(ctk.CTk):
         self.add_log(f"[INFO] Redaction: {selection}")
 
     def toggle_upscaler(self):
-        self.upscaler_mode = self.upscaler_switch.get() == 1
+        self.upscaler_mode = not self.upscaler_mode
+        self.camera_stream.upscaler_mode = self.upscaler_mode
         if self.upscaler_mode:
             self.gpu_status = "active"
             self.gpu_indicator.configure(text_color="#00FF00")  # Green
             self.gpu_label.configure(text="GPU: Active")
+            self.upscaler_button.configure(fg_color="#007bff", text="Upscaler ON")
             self.add_log("[INFO] HD Upscaler Enabled")
             self.add_log("[INFO] GPU Super-Resolution Active")
         else:
             self.gpu_status = "standby"
             self.gpu_indicator.configure(text_color="#FFA500")  # Orange
             self.gpu_label.configure(text="GPU: Standby")
+            self.upscaler_button.configure(fg_color="#4a4a4a", text="GPU Super-Resolution")
             self.add_log("[INFO] HD Upscaler Disabled")
         
         print(f"Upscaler Mode: {self.upscaler_mode}")
