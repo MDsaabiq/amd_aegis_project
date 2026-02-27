@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual Environment
+venv/
+.env/
+
+# Models (Large Files)
+models/*.onnx
+models/*.exe
+
+# OS files
+.DS_Store
+Thumbs.db
