@@ -1,0 +1,42 @@
+# Python cache / build
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling / editor
+.vscode/
+.zencoder/
+.zenflow/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp
+
+# Notebook / checkpoints
+.ipynb_checkpoints/
+
+# Model and binary artifacts (download/generate locally)
+*.pt
+*.onnx
+models/*.exe
+models/*.bin
+models/*.param
+models/models-DF2K/
+models/models-DF2K_JPEG/
+
+# Keep models folder structure if needed
+!models/.gitkeep

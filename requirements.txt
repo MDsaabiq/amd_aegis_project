@@ -1,5 +1,11 @@
 opencv-python
 numpy
-onnxruntime
+onnx
+onnxruntime-openvino
+openvino
 ultralytics
+easyocr
+pyvirtualcam
 streamlit
+customtkinter
+Pillow
